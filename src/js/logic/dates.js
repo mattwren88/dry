@@ -27,3 +27,20 @@ export function isDay(value) {
   const ms = toUtc(value);
   return !Number.isNaN(ms) && fromUtc(ms) === value;
 }
+
+/** A day as text, such as formatDay(day, { month: 'long', day: 'numeric' }). */
+export const formatDay = (day, options) =>
+  new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(toUtc(day));
+
+/** Moves a 'YYYY-MM' month forward or back. */
+export function addMonths(month, count) {
+  const [year, number] = month.split('-').map(Number);
+  return fromUtc(Date.UTC(year, number - 1 + count, 1)).slice(0, 7);
+}
+
+/** Every day in a 'YYYY-MM' month. */
+export function daysInMonth(month) {
+  const first = `${month}-01`;
+  const count = daysBetween(first, `${addMonths(month, 1)}-01`);
+  return Array.from({ length: count }, (_, i) => addDays(first, i));
+}

@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { addDays, daysBetween, localDay, weekday } from '../src/js/logic/dates.js';
+import {
+  addDays,
+  addMonths,
+  daysBetween,
+  daysInMonth,
+  formatDay,
+  localDay,
+  weekday,
+} from '../src/js/logic/dates.js';
 
 const originalZone = process.env.TZ;
 afterEach(() => {
@@ -37,4 +45,19 @@ test('crosses months, years and leap days', () => {
   assert.equal(addDays('2028-02-28', 1), '2028-02-29');
   assert.equal(daysBetween('2027-01-05', '2026-12-31'), -5);
   assert.equal(weekday('2026-12-11'), 5);
+});
+
+test('formats days the same in every time zone', () => {
+  const options = { weekday: 'long', month: 'long', day: 'numeric' };
+  for (const zone of ['Pacific/Honolulu', 'Pacific/Auckland']) {
+    process.env.TZ = zone;
+    assert.equal(formatDay('2026-12-29', options), 'Tuesday, December 29');
+  }
+});
+
+test('steps through months', () => {
+  assert.equal(addMonths('2026-12', 1), '2027-01');
+  assert.equal(addMonths('2027-01', -1), '2026-12');
+  assert.equal(daysInMonth('2028-02').length, 29);
+  assert.equal(daysInMonth('2026-12').at(-1), '2026-12-31');
 });

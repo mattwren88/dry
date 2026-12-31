@@ -1,0 +1,118 @@
+@use 'tokens' as *;
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__arrows {
+    display: flex;
+    flex: none;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+
+  path {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:disabled {
+    color: $outline;
+    cursor: default;
+  }
+}
+
+.week-heads,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px 4px;
+  text-align: center;
+}
+
+.week-heads {
+  margin-bottom: 12px;
+  color: $text-quiet;
+  font-size: 0.875rem;
+}
+
+.day {
+  min-height: 46px;
+  border: 2px solid $outline;
+  border-radius: 14px;
+  font-weight: 600;
+
+  &:disabled {
+    border-color: transparent;
+    color: $text-upcoming;
+    cursor: default;
+  }
+
+  &--none {
+    border-color: $highlight;
+    background: $highlight;
+  }
+
+  &--drank {
+    border-color: $drink;
+    background: $drink;
+    color: #fff;
+  }
+
+  &--today {
+    border-color: $text;
+  }
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.9375rem;
+
+  &__item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+
+    &--none {
+      background: $highlight;
+    }
+
+    &--drank {
+      background: $drink;
+    }
+  }
+}
+
+.month-total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__count {
+    font: 600 1.625rem/1.2 $heading-font;
+  }
+}

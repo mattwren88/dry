@@ -16,8 +16,8 @@ export const milestones = [
   { id: 'hours-500', name: '500 hours', hours: 500 },
   { id: 'hours-1000', name: '1,000 hours', hours: 1000 },
 
-  { id: 'new-years-eve', name: "New Year's Eve", date: '12-31' },
-  { id: 'valentines-day', name: "Valentine's Day", date: '02-14' },
+  { id: 'new-years-eve', name: 'New Year’s Eve', date: '12-31' },
+  { id: 'valentines-day', name: 'Valentine’s Day', date: '02-14' },
   { id: 'spring', name: 'First day of spring', date: '03-20' },
   { id: 'christmas', name: 'Christmas Day', date: '12-25' },
 

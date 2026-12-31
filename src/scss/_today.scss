@@ -1,0 +1,178 @@
+@use 'sass:list';
+@use 'tokens' as *;
+
+.today {
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 16px;
+  }
+
+  &__support {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: $link;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__streak {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__next {
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: $text-quiet;
+    font-size: 1.0625rem;
+  }
+
+  &__feeling {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__compare {
+    margin-bottom: 2px;
+    font: 600 1.5rem/1.2 $heading-font;
+  }
+
+  &__answer {
+    min-height: 98px;
+  }
+}
+
+// Sizes a heading part to its share of the screen width, inside the 28px margins,
+// so any count fits beside its label on any phone.
+@function fit($size, $share) {
+  @return min(#{$size}, (100vw - 56px) * #{$share});
+}
+
+.streak {
+  display: flex;
+  align-items: baseline;
+  column-gap: 8px;
+  font-family: $heading-font;
+  font-weight: 700;
+
+  &__count {
+    font-size: fit(8.5rem, 0.378);
+    line-height: 0.86;
+    letter-spacing: -0.044em;
+  }
+
+  &__label {
+    white-space: pre;
+    font-size: fit(1.625rem, 0.0778);
+    line-height: 1.1;
+  }
+
+  &--long &__count {
+    font-size: fit(5.5rem, 0.252);
+  }
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  min-height: 134px;
+  padding: 0;
+  list-style: none;
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+
+    // Capped so neighboring labels don't collide on narrow phones or with large text.
+    font-size: min(0.875rem, 3.6vw);
+
+    @each $blue in $blues {
+      &:nth-child(#{list.index($blues, $blue)}) {
+        --bar: #{$blue};
+      }
+    }
+
+    &--today {
+      --bar: #{$highlight};
+
+      font-weight: 600;
+    }
+  }
+
+  &__bar {
+    width: 100%;
+    height: calc(var(--score) * 11px);
+    border-radius: 8px;
+    background: var(--bar);
+
+    &--empty {
+      height: 4px;
+      border-radius: 2px;
+      background: $outline;
+    }
+  }
+}
+
+.feel-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.feel {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: $text;
+
+  &--unscored {
+    accent-color: #5580bf;
+  }
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__question {
+    font: 600 1.25rem/1.3 $body-font;
+  }
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.answered {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 98px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: $highlight;
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  &__undo {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1rem;
+    text-decoration: underline;
+  }
+}

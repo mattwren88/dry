@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EDF3FA">
+  <title>Dry</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <p class="problem" id="problem" role="alert"></p>
+
+  <main class="screen today" data-screen="today" hidden>
+    <div class="today__top">
+      <span id="today-date"></span>
+      <a class="today__support" href="#support">Get support</a>
+    </div>
+
+    <div class="today__streak">
+      <h1 class="streak" id="streak" tabindex="-1">
+        <span class="streak__count" id="streak-count"></span>
+        <span class="streak__label" id="streak-label"></span>
+      </h1>
+      <p class="today__next" id="next-milestone"></p>
+      <a class="text-link" id="fill-in" href="#calendar" hidden></a>
+      <a class="text-link" href="#better">See what gets better</a>
+    </div>
+
+    <div class="today__feeling">
+      <div id="comparison">
+        <h2 class="today__compare" id="compare"></h2>
+        <p class="quiet" id="compare-first"></p>
+      </div>
+      <ul class="bars" id="bars" aria-label="How the last seven days felt"></ul>
+      <div>
+        <label class="feel-label" for="feel">
+          <span>How did today feel?</span>
+          <span id="feel-value" aria-hidden="true"></span>
+        </label>
+        <input class="feel" id="feel" type="range" min="1" max="10">
+      </div>
+    </div>
+
+    <div class="today__answer">
+      <div class="ask" id="ask">
+        <h2 class="ask__question">Anything to drink today?</h2>
+        <div class="ask__buttons">
+          <button class="button" id="no-drinks" type="button">No drinks</button>
+          <button class="button button--outline" id="had-drink" type="button">I had a drink</button>
+        </div>
+      </div>
+      <div class="answered" id="answered" hidden>
+        <p id="answered-text" tabindex="-1"></p>
+        <button class="answered__undo" id="undo" type="button">Undo</button>
+      </div>
+    </div>
+  </main>
+
+  <main class="screen" data-screen="calendar" hidden>
+    <div class="calendar">
+      <div class="calendar__top">
+        <h1 class="title" id="month" tabindex="-1" aria-live="polite"></h1>
+        <div class="calendar__arrows">
+          <button class="arrow" id="previous-month" type="button" aria-label="Previous month">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="arrow" id="next-month" type="button" aria-label="Next month">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="week-heads" aria-hidden="true">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="days" id="days"></div>
+        <p class="visually-hidden" id="day-changed" aria-live="polite"></p>
+      </div>
+      <div class="key">
+        <span class="key__item"><span class="key__swatch key__swatch--none"></span>No drinks</span>
+        <span class="key__item"><span class="key__swatch key__swatch--drank"></span>Had a drink</span>
+      </div>
+    </div>
+    <div class="month-total">
+      <p class="month-total__count" id="month-total"></p>
+      <p class="quiet" id="calendar-hint"></p>
+    </div>
+  </main>
+
+  <!-- Stands in for the screens that aren't built yet. -->
+  <main class="screen" data-screen="later" hidden>
+    <h1 class="title" id="later-title" tabindex="-1"></h1>
+    <p>This screen isn’t built yet.</p>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#today">Today</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#milestones">Milestones</a>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
