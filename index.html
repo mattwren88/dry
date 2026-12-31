@@ -90,9 +90,58 @@
     </div>
   </main>
 
-  <!-- Stands in for the screens that aren't built yet. -->
-  <main class="screen" data-screen="later" hidden>
-    <h1 class="title" id="later-title" tabindex="-1"></h1>
+  <main class="screen" data-screen="milestones" hidden>
+    <h1 class="title" tabindex="-1">Milestones</h1>
+    <div class="next" id="next">
+      <h2 class="next__name" id="next-name"></h2>
+      <div class="next__progress" id="next-progress" role="img"></div>
+      <p class="next__when" id="next-when"></p>
+      <a class="button next__link" href="#better">See what gets better</a>
+    </div>
+    <div id="reached">
+      <h2 class="list-title">Reached</h2>
+      <ul class="milestones milestones--reached" id="reached-list"></ul>
+    </div>
+    <div id="later">
+      <h2 class="list-title">Coming up</h2>
+      <ul class="milestones" id="later-list"></ul>
+    </div>
+  </main>
+
+  <main class="screen" data-screen="better" hidden>
+    <h1 class="title" tabindex="-1">What gets better</h1>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="note">Everyone’s timeline is different, and the first days can be rough. If you drink heavily every day, talk to a doctor before you stop.</p>
+  </main>
+
+  <main class="screen drink" data-screen="drink" hidden>
+    <div class="drink__top">
+      <span id="drink-date"></span>
+      <button class="drink__undo" id="drink-undo" type="button">Undo</button>
+    </div>
+    <div>
+      <h1 class="drink__title" tabindex="-1">Thanks for being honest.</h1>
+      <p class="drink__text" id="drink-text"></p>
+    </div>
+    <div class="drink__stats">
+      <p class="stat" id="drink-month">
+        <span class="stat__count" id="drink-month-count"></span>
+        <span class="stat__label" id="drink-month-label"></span>
+      </p>
+      <p class="stat" id="drink-longest">
+        <span class="stat__count" id="drink-longest-count"></span>
+        <span class="stat__label" id="drink-longest-label"></span>
+      </p>
+    </div>
+    <div class="drink__actions">
+      <a class="button drink__support" href="#support">Talk to someone</a>
+      <a class="button button--outline" href="#calendar">See my calendar</a>
+    </div>
+  </main>
+
+  <!-- Stands in for the support screen, which isn't built yet. -->
+  <main class="screen" data-screen="unbuilt" hidden>
+    <h1 class="title" id="unbuilt-title" tabindex="-1"></h1>
     <p>This screen isn’t built yet.</p>
   </main>
 
@@ -101,6 +150,16 @@
     <a href="#calendar">Calendar</a>
     <a href="#milestones">Milestones</a>
   </nav>
+
+  <svg hidden>
+    <symbol id="icon-reached" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" fill="#14213D"/>
+      <path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#FFC247" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-ahead" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="none" stroke="#7199D1" stroke-width="2"/>
+    </symbol>
+  </svg>
 
   <script src="assets/js/main.js" defer></script>
 </body>

@@ -1,0 +1,100 @@
+@use 'tokens' as *;
+
+// Each item draws its own dot (::before) and the line down to the next (::after).
+.timeline {
+  padding: 0;
+  list-style: none;
+
+  li {
+    --line: #{$outline};
+
+    position: relative;
+    padding: 0 0 22px 40px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #7199d1;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      bottom: 0;
+      left: 10px;
+      width: 4px;
+      background: var(--line);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  .timeline__stage--reached {
+    --line: #{$highlight};
+
+    &::before {
+      border-color: $highlight;
+      background: $highlight;
+    }
+  }
+
+  &__name {
+    margin-bottom: 4px;
+    font: 700 1.5rem/1 $heading-font;
+  }
+
+  &__text {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .timeline__here {
+    &::before {
+      top: 10px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border: 5px solid $text;
+      background: #fff;
+    }
+
+    &::after {
+      top: 30px;
+    }
+  }
+
+  // Joins the marker to the last stage reached.
+  .timeline__stage--reached + .timeline__here {
+    background: linear-gradient($highlight, $highlight) 10px 0 / 4px 10px no-repeat;
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 16px;
+    border-radius: 20px;
+    background: $text;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.note {
+  color: $text-quiet;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}

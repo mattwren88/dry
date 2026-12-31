@@ -2,9 +2,7 @@ import { addDays, formatDay } from '../logic/dates.js';
 import { compareFeeling, compareWithFirstDay } from '../logic/feeling.js';
 import { nextMilestone } from '../logic/milestones.js';
 import { currentStreak, unmarkedDays } from '../logic/streak.js';
-
-const $ = (id) => document.getElementById(id);
-const plural = (count, one, many) => (count === 1 ? one : many);
+import { $, plural } from './dom.js';
 
 // Where the slider sits before there's a score.
 const UNSCORED = 5;
@@ -51,7 +49,10 @@ export function todayScreen(changeDay) {
     $(focusOn).focus();
   };
   $('no-drinks').addEventListener('click', () => answer('none', 'answered-text'));
-  $('had-drink').addEventListener('click', () => answer('drank', 'answered-text'));
+  $('had-drink').addEventListener('click', () => {
+    changeDay(today, { status: 'drank' });
+    location.hash = 'drink';
+  });
   $('undo').addEventListener('click', () => answer(undefined, 'no-drinks'));
 
   const score = () => changeDay(today, { feeling: Number(feel.value) });

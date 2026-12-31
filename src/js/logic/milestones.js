@@ -29,8 +29,8 @@ const byDate = (a, b) => a.date.localeCompare(b.date);
 
 /**
  * Milestones reached in any streak, oldest first. A drink doesn't remove them.
- * Each is listed once, on the first day it was reached. Yearly dates are listed
- * once per year.
+ * Each is listed once, on the latest day it was reached, so reaching one again in
+ * a new streak counts. Yearly dates are listed once per year.
  */
 export function reachedMilestones(records, today, { hidden = [], milestones = allMilestones } = {}) {
   const all = streaks(records, today);
@@ -44,7 +44,7 @@ export function reachedMilestones(records, today, { hidden = [], milestones = al
           streakDay: streak.indexOf(date) + 1,
         })),
       );
-      return milestone.date ? hits : hits.slice(0, 1);
+      return milestone.date ? hits : hits.slice(-1);
     })
     .sort(byDate);
 }

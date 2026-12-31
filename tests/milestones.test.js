@@ -68,10 +68,38 @@ test('a drink keeps reached milestones and starts the next ones again', () => {
   ]);
   assert.equal(next.find((m) => m.id === 'days-10').date, '2026-12-29');
 
-  // Reached again in the new streak: still listed once, on the first date.
+  // Reached again in the new streak: still listed once, on the latest date.
   const later = { ...records, ...run('2026-12-20', 10) };
   const tens = reachedMilestones(later, '2026-12-29').filter((m) => m.id === 'days-10');
-  assert.deepEqual(summary(tens), [['days-10', '2026-12-16', 10]]);
+  assert.deepEqual(summary(tens), [['days-10', '2026-12-29', 10]]);
+});
+
+test('matches the milestones mockup', () => {
+  const records = {
+    ...run('2026-12-01', 4),
+    ...run('2026-12-05', 2, 'drank'),
+    ...run(START, 22),
+  };
+  const today = '2026-12-29';
+  assert.deepEqual(
+    reachedMilestones(records, today).reverse().map(({ name, date }) => [name, date]),
+    [
+      ['500 hours', '2026-12-27'],
+      ['Christmas Day', '2026-12-25'],
+      ['Double digits', '2026-12-16'],
+      ['First whole weekend', '2026-12-13'],
+      ['First Friday night', '2026-12-11'],
+    ],
+  );
+  assert.deepEqual(
+    upcomingMilestones(records, today).slice(0, 4).map(({ name, date }) => [name, date]),
+    [
+      ['New Year’s Eve', '2026-12-31'],
+      ['Once around the moon', '2027-01-05'],
+      ['1,000 hours', '2027-01-17'],
+      ['50 days', '2027-01-25'],
+    ],
+  );
 });
 
 test('correcting a day takes back milestones that depended on it', () => {

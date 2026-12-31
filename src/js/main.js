@@ -1,5 +1,8 @@
 import { localDay } from './logic/dates.js';
+import { benefitsScreen } from './screens/benefits.js';
 import { calendarScreen } from './screens/calendar.js';
+import { drinkScreen } from './screens/drink.js';
+import { milestonesScreen } from './screens/milestones.js';
 import { todayScreen } from './screens/today.js';
 import { openStore } from './storage/store.js';
 
@@ -9,9 +12,14 @@ const TITLES = {
   milestones: 'Milestones',
   better: 'What gets better',
   support: 'Get support',
+  drink: 'Thanks for being honest',
 };
 
+// Screens that sit under one of the three main links.
+const PARENT = { better: 'milestones' };
+
 const problem = document.getElementById('problem');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
 async function start() {
   const store = await openStore();
@@ -31,28 +39,45 @@ async function start() {
     }
   }
 
-  const screens = { today: todayScreen(changeDay), calendar: calendarScreen(changeDay) };
+  const screens = {
+    today: todayScreen(changeDay),
+    calendar: calendarScreen(changeDay),
+    milestones: milestonesScreen(),
+    better: benefitsScreen(),
+    drink: drinkScreen(changeDay),
+  };
+  let shownRoute;
 
   const currentRoute = () => {
     const name = location.hash.slice(1);
+    // This screen is only true on the day of the drink, and until it's undone.
+    if (name === 'drink' && state.records[state.today]?.status !== 'drank') return 'today';
     return Object.hasOwn(TITLES, name) ? name : 'today';
   };
 
-  const render = () => screens[currentRoute()]?.render(state);
+  function render() {
+    const route = currentRoute();
+    if (route === shownRoute) screens[route]?.render(state);
+    else showScreen({ moveFocus: false });
+  }
 
   function showScreen({ moveFocus }) {
     const route = currentRoute();
-    const shown = screens[route] ? route : 'later';
+    const shown = screens[route] ? route : 'unbuilt';
+    shownRoute = route;
     document.title = `${TITLES[route]} · Dry`;
-    document.getElementById('later-title').textContent = TITLES[route];
+    document.getElementById('unbuilt-title').textContent = TITLES[route];
 
     for (const screen of document.querySelectorAll('[data-screen]')) {
       screen.hidden = screen.dataset.screen !== shown;
     }
     for (const link of document.querySelectorAll('.nav a')) {
-      if (link.hash === `#${route}`) link.setAttribute('aria-current', 'page');
+      if (link.hash === `#${PARENT[route] ?? route}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+
+    document.body.classList.toggle('after-drink', route === 'drink');
+    themeColor.content = getComputedStyle(document.body).backgroundColor;
 
     screens[route]?.open?.(state);
     render();

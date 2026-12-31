@@ -1,7 +1,6 @@
 import { addMonths, daysInMonth, formatDay, weekday } from '../logic/dates.js';
 import { monthTotals, unmarkedDays } from '../logic/streak.js';
-
-const $ = (id) => document.getElementById(id);
+import { $, plural } from './dom.js';
 
 // What a tap changes a day to. The third tap clears a day marked by mistake.
 const NEXT_STATUS = { undefined: 'none', none: 'drank', drank: undefined };
@@ -85,7 +84,7 @@ export function calendarScreen(changeDay) {
     const when = isThisMonth ? 'this month' : `in ${name}`;
     $('month-total').textContent =
       none || drank
-        ? `${none} ${none === 1 ? 'day' : 'days'} without a drink ${when}`
+        ? `${none} ${plural(none, 'day', 'days')} without a drink ${when}`
         : `Nothing marked ${when}`;
     $('calendar-hint').textContent = hint(records, today);
   }

@@ -1,0 +1,92 @@
+@use 'tokens' as *;
+
+// The whole page turns dark blue on this screen, and the main links step aside.
+.after-drink {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  background: $after-drink;
+  color: #fff;
+
+  .nav {
+    display: none;
+  }
+
+  :focus-visible {
+    outline-color: $highlight;
+  }
+}
+
+.drink {
+  &::after {
+    content: none;
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__undo {
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 600;
+    text-align: right;
+    text-decoration: underline;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font: 700 2.75rem/1.08 $heading-font;
+    letter-spacing: -0.5px;
+  }
+
+  &__text {
+    color: #dce7f6;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .button {
+      font-size: 1.125rem;
+    }
+
+    .button--outline {
+      border-color: #8fb2df;
+      color: #fff;
+    }
+  }
+
+  .drink__support {
+    background: $highlight;
+    color: $text;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__count {
+    color: $highlight;
+    font: 700 min(4.5rem, 20vw) / 0.9 $heading-font;
+  }
+
+  &__label {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+}
