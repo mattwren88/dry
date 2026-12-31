@@ -1,3 +1,4 @@
+/* global OFFLINE */
 import { localDay } from './logic/dates.js';
 import { needsSetup } from './logic/setup.js';
 import { benefitsScreen } from './screens/benefits.js';
@@ -121,6 +122,9 @@ async function start() {
   });
 
   showScreen({ moveFocus: false });
+
+  // Only in the built app: a saved copy would hide changes during development.
+  if (OFFLINE) navigator.serviceWorker?.register('service-worker.js').catch(() => {});
 
   // Ask the browser not to clear this data when the device runs low on space.
   navigator.storage?.persist?.();
