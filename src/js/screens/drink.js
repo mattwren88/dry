@@ -2,7 +2,7 @@ import { formatDay } from '../logic/dates.js';
 import { longestStreak, monthTotals } from '../logic/streak.js';
 import { $, plural } from './dom.js';
 
-export function drinkScreen(changeDay) {
+export function drinkScreen({ changeDay }) {
   let today;
 
   $('drink-undo').addEventListener('click', () => {

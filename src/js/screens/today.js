@@ -39,7 +39,7 @@ function bar(day, today, feeling) {
   return item;
 }
 
-export function todayScreen(changeDay) {
+export function todayScreen({ changeDay }) {
   const feel = $('feel');
   let today;
 

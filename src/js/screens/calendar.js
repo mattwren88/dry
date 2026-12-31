@@ -20,7 +20,7 @@ function hint(records, today) {
   return 'Forgot to mark a day? Tap it to change it.';
 }
 
-export function calendarScreen(changeDay) {
+export function calendarScreen({ changeDay }) {
   const grid = $('days');
   let month;
   let state;

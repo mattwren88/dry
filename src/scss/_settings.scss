@@ -1,0 +1,35 @@
+@use 'tokens' as *;
+
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  font-size: 1.125rem;
+  cursor: pointer;
+
+  &__box {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: $text;
+  }
+}
+
+.confirm {
+  width: min(27rem, 100vw - 40px);
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  background: $background;
+  color: $text;
+
+  &::backdrop {
+    background: rgb(20 33 61 / 60%);
+  }
+
+  &__title {
+    font: 700 1.625rem/1.2 $heading-font;
+  }
+}

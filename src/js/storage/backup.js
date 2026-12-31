@@ -24,10 +24,10 @@ export function fromBackup(text) {
   try {
     file = JSON.parse(text.replace(/^\uFEFF/, ''));
   } catch {
-    throw new BackupError("This file can't be read. Choose a file you exported from Dry.");
+    throw new BackupError('This file can’t be read. Choose a file you exported from Dry.');
   }
   if (!isObject(file) || file.app !== 'dry' || !Number.isInteger(file.version)) {
-    throw new BackupError("This isn't a Dry export file.");
+    throw new BackupError('This isn’t a Dry export file.');
   }
   if (file.version > FORMAT_VERSION) {
     throw new BackupError('This file is from a newer version of Dry. Update the app and try again.');

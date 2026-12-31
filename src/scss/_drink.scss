@@ -1,14 +1,10 @@
 @use 'tokens' as *;
 
-// The whole page turns dark blue on this screen, and the main links step aside.
+// The whole page turns dark blue on this screen.
 .after-drink {
   padding-bottom: calc(28px + env(safe-area-inset-bottom));
   background: $after-drink;
   color: #fff;
-
-  .nav {
-    display: none;
-  }
 
   :focus-visible {
     outline-color: $highlight;

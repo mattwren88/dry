@@ -24,11 +24,11 @@ test('an export imports back unchanged', () => {
 });
 
 test('refuses files that are not from Dry', () => {
-  refuses('', /can't be read/);
-  refuses('{"days":', /can't be read/);
-  refuses('null', /isn't a Dry/);
-  refuses('[]', /isn't a Dry/);
-  refuses('{"days":{}}', /isn't a Dry/);
+  refuses('', /can’t be read/);
+  refuses('{"days":', /can’t be read/);
+  refuses('null', /isn’t a Dry/);
+  refuses('[]', /isn’t a Dry/);
+  refuses('{"days":{}}', /isn’t a Dry/);
 });
 
 test('refuses files from a newer version', () => {
