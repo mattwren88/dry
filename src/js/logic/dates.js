@@ -20,3 +20,10 @@ export const daysBetween = (from, to) => (toUtc(to) - toUtc(from)) / DAY_MS;
 
 /** 0 is Sunday, 6 is Saturday. */
 export const weekday = (day) => new Date(toUtc(day)).getUTCDay();
+
+/** Whether a value is a real calendar day, so not '2026-02-30'. */
+export function isDay(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const ms = toUtc(value);
+  return !Number.isNaN(ms) && fromUtc(ms) === value;
+}
