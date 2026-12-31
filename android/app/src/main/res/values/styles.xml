@@ -3,12 +3,14 @@
     <!-- Always light, to match the screens inside. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <!-- Capacitor switches to this one once the app has started. -->
     <style name="AppTheme.NoActionBar" />
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:windowLightStatusBar">true</item>
         <item name="windowSplashScreenBackground">@color/background</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
