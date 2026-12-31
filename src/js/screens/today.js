@@ -1,6 +1,6 @@
 import { addDays, formatDay } from '../logic/dates.js';
 import { compareFeeling, compareWithFirstDay } from '../logic/feeling.js';
-import { nextMilestone } from '../logic/milestones.js';
+import { nextMilestone, reachedMilestones } from '../logic/milestones.js';
 import { currentStreak, unmarkedDays } from '../logic/streak.js';
 import { $, plural } from './dom.js';
 
@@ -8,8 +8,8 @@ import { $, plural } from './dom.js';
 const UNSCORED = 5;
 
 function milestoneText({ name, daysAway }) {
-  if (daysAway === 0) return `Today is your ${name} milestone`;
-  return `${daysAway} ${plural(daysAway, 'day', 'days')} until your ${name} milestone`;
+  if (daysAway === 0) return `${name} is today`;
+  return `${daysAway} ${plural(daysAway, 'day', 'days')} until ${name}`;
 }
 
 function fillInText(gaps, today) {
@@ -98,8 +98,14 @@ export function todayScreen({ changeDay }) {
 
     $('ask').hidden = Boolean(status);
     $('answered').hidden = !status;
-    $('answered-text').textContent =
+    $('answered-day').textContent =
       status === 'drank' ? 'Your streak starts again tomorrow.' : `That’s day ${streak}.`;
+    const reachedToday = reachedMilestones(records, today, { hidden: settings.hidden })
+      .filter(({ date }) => date === today)
+      .map(({ name }) => name);
+    $('answered-milestone').textContent = reachedToday.length
+      ? `You reached ${new Intl.ListFormat('en-US').format(reachedToday)}.`
+      : '';
   }
 
   return { render };

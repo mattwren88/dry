@@ -54,7 +54,10 @@
         </div>
       </div>
       <div class="answered" id="answered" hidden>
-        <p id="answered-text" tabindex="-1"></p>
+        <p id="answered-text" tabindex="-1">
+          <span class="answered__line" id="answered-day"></span>
+          <span class="answered__line answered__line--milestone" id="answered-milestone"></span>
+        </p>
         <button class="answered__undo" id="undo" type="button">Undo</button>
       </div>
     </div>
@@ -179,7 +182,7 @@
         <button class="button" id="export" type="button">Export</button>
         <button class="button button--outline" id="import" type="button">Import</button>
       </div>
-      <input id="import-file" type="file" accept=".json,application/json" aria-label="File to import" hidden>
+      <input id="import-file" type="file" aria-label="File to import" hidden>
       <p class="block__status" id="data-status" role="status"></p>
     </section>
     <section class="block">

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { milestones } from '../src/js/data/milestones.js';
+import { daysBetween } from '../src/js/logic/dates.js';
 import {
   nextMilestone,
   reachedMilestones,
@@ -134,6 +136,17 @@ test('hidden milestones are left out everywhere', () => {
   const hidden = ['christmas'];
   assert.ok(!ids(upcomingMilestones({}, START, { hidden })).includes('christmas'));
   assert.ok(!ids(reachedMilestones(run(START, 42), '2027-01-17', { hidden })).includes('christmas'));
+});
+
+test('there is always another milestone within a few weeks in the first year', () => {
+  const records = run(START, 365);
+  const dates = [START, ...reachedMilestones(records, '2027-12-06').map(({ date }) => date)];
+  const gaps = dates.slice(1).map((date, i) => daysBetween(dates[i], date));
+  assert.ok(Math.max(...gaps) <= 25, `longest gap is ${Math.max(...gaps)} days`);
+});
+
+test('every milestone has its own id', () => {
+  assert.equal(new Set(milestones.map(({ id }) => id)).size, milestones.length);
 });
 
 test('no milestones left gives null', () => {
