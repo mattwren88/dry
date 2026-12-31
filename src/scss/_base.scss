@@ -17,10 +17,12 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
+
+  // The Android app sets the variables, since older WebViews get env() wrong.
   padding:
-    calc(24px + env(safe-area-inset-top))
+    calc(24px + var(--safe-area-inset-top, env(safe-area-inset-top)))
     28px
-    calc(16px + env(safe-area-inset-bottom));
+    calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)));
   background: $background;
   color: $text;
   font-family: $body-font;

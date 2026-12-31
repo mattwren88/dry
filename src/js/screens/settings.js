@@ -1,4 +1,5 @@
 import { milestones } from '../data/milestones.js';
+import { saveFile } from '../device.js';
 import { BackupError, backupFilename, fromBackup, toBackup } from '../storage/backup.js';
 import { $, element, plural } from './dom.js';
 
@@ -20,24 +21,19 @@ function confirm({ title, text, action }) {
   });
 }
 
-function download(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
 export function settingsScreen({ changeSettings, replaceAll, deleteAll }) {
   const status = $('data-status');
   const file = $('import-file');
   let state;
 
-  $('export').addEventListener('click', () => {
-    const filename = backupFilename(state.today);
-    download(filename, toBackup(state, state.today));
-    status.textContent = `Exported ${dayCount(state.records)} to ${filename}.`;
+  $('export').addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      const saved = await saveFile(backupFilename(state.today), toBackup(state, state.today));
+      if (saved) status.textContent = `Exported ${dayCount(state.records)}.`;
+    } catch {
+      status.textContent = 'That didn’t export. Please try again.';
+    }
   });
 
   $('import').addEventListener('click', () => file.click());

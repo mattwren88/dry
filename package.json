@@ -1,6 +1,6 @@
 {
   "name": "dry",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,7 +18,8 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/scss/**/*.scss\"",
     "lint:watch": "nodemon --watch src/js --watch src/scss --ext js,scss --exec \"npm run lint\"",
-    "preview": "npm run build && browser-sync start --server dist --port 4000 --no-open --no-ui --no-notify --no-snippet"
+    "preview": "npm run build && browser-sync start --server dist --port 4000 --no-open --no-ui --no-notify --no-snippet",
+    "apk": "npm run build && cap sync android && cd android && ./gradlew assembleRelease"
   },
   "browserslist": [
     "> 0.5%",
@@ -26,6 +27,7 @@
     "not dead"
   ],
   "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
     "@eslint/js": "^10.0.1",
     "browser-sync": "^3.0.4",
     "concurrently": "^10.1.0",
@@ -41,5 +43,10 @@
     "sass": "^2.3.0",
     "stylelint": "^18.3.0",
     "stylelint-config-standard-scss": "^18.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2"
   }
 }

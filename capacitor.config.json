@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.mattwren88.dry",
+  "appName": "Dry",
+  "webDir": "dist",
+  "backgroundColor": "#EDF3FA",
+  "plugins": {
+    "SystemBars": { "style": "LIGHT", "initialViewportFitValueHint": "cover" }
+  }
+}

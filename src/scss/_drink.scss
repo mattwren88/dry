@@ -2,7 +2,7 @@
 
 // The whole page turns dark blue on this screen.
 .after-drink {
-  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  padding-bottom: calc(28px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)));
   background: $after-drink;
   color: #fff;
 

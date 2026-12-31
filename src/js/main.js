@@ -1,4 +1,5 @@
 /* global OFFLINE */
+import { handleBackButton, isAndroidApp, setDarkScreen } from './device.js';
 import { localDay } from './logic/dates.js';
 import { needsSetup } from './logic/setup.js';
 import { benefitsScreen } from './screens/benefits.js';
@@ -104,6 +105,8 @@ async function start() {
     document.body.classList.toggle('after-drink', route === 'drink');
     themeColor.content = getComputedStyle(document.body).backgroundColor;
 
+    setDarkScreen(route === 'drink');
+
     screens[route]?.open?.(state);
     render();
     if (moveFocus) {
@@ -123,8 +126,11 @@ async function start() {
 
   showScreen({ moveFocus: false });
 
+  handleBackButton(() => ['today', 'setup'].includes(shownRoute));
+
   // Only in the built app: a saved copy would hide changes during development.
-  if (OFFLINE) navigator.serviceWorker?.register('service-worker.js').catch(() => {});
+  // The Android app already carries its own files.
+  if (OFFLINE && !isAndroidApp) navigator.serviceWorker?.register('service-worker.js').catch(() => {});
 
   // Ask the browser not to clear this data when the device runs low on space.
   navigator.storage?.persist?.();
